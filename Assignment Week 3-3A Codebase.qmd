@@ -31,7 +31,7 @@ The ratings are the same Week 2 survey responses (10 participants, 6 movies), sa
 ```{r load, message=FALSE}
 library(tidyverse)
 
-url <- "https://raw.githubusercontent.com/YaldaAzamee/Data-607/main/movie_ratings.csv"
+url <- "https://raw.githubusercontent.com/YaldaAzamee/Assignment-Week-3/main/movie_ratings.csv"
 ratings <- read_csv(url, show_col_types = FALSE)
 
 ratings |>

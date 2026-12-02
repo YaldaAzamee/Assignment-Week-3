@@ -29,7 +29,7 @@ The dataset was generated with an LLM (Claude). It contains simulated end-of-day
 ```{r load, message=FALSE}
 library(tidyverse)
 
-url <- "https://raw.githubusercontent.com/YaldaAzamee/Data-607/main/daily_prices.csv"
+url <- "https://raw.githubusercontent.com/YaldaAzamee/Assignment-Week-3/main/daily_prices.csv"
 prices <- read_csv(url, show_col_types = FALSE)
 
 glimpse(prices)
@@ -113,4 +113,4 @@ The six-day moving average follows the closing price closely and smooths out day
 
 ## AI Use
 
-Anthropic. (2026). Claude Opus 5.5 [Large language model]. https://claude.ai. Accessed December 1, 2026. Used to generate the simulated price dataset, help understand the assignment, and check the R code.
+Anthropic. (2026). Claude Opus 5.5 [Large language model]. https://claude.ai. Accessed December 1, 2026. Used to generate the simulated price dataset, help understand the assignment,and check the R code.
