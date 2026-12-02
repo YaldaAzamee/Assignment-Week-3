@@ -1,0 +1,61 @@
+user_id,title,rating
+U01,The Wolf of Wall Street,2
+U01,The Godfather,5
+U01,Spider-Man,3
+U01,Home Alone,3
+U01,Titanic,4
+U01,Harry Potter,2
+U02,The Wolf of Wall Street,5
+U02,The Godfather,5
+U02,Spider-Man,5
+U02,Home Alone,
+U02,Titanic,4
+U02,Harry Potter,4
+U03,The Wolf of Wall Street,5
+U03,The Godfather,5
+U03,Spider-Man,4
+U03,Home Alone,5
+U03,Titanic,5
+U03,Harry Potter,5
+U04,The Wolf of Wall Street,
+U04,The Godfather,
+U04,Spider-Man,5
+U04,Home Alone,3
+U04,Titanic,5
+U04,Harry Potter,5
+U05,The Wolf of Wall Street,
+U05,The Godfather,
+U05,Spider-Man,
+U05,Home Alone,
+U05,Titanic,
+U05,Harry Potter,
+U06,The Wolf of Wall Street,4
+U06,The Godfather,
+U06,Spider-Man,3
+U06,Home Alone,5
+U06,Titanic,3
+U06,Harry Potter,
+U07,The Wolf of Wall Street,5
+U07,The Godfather,4
+U07,Spider-Man,4
+U07,Home Alone,5
+U07,Titanic,5
+U07,Harry Potter,3
+U08,The Wolf of Wall Street,
+U08,The Godfather,5
+U08,Spider-Man,4
+U08,Home Alone,
+U08,Titanic,4
+U08,Harry Potter,
+U09,The Wolf of Wall Street,4
+U09,The Godfather,4
+U09,Spider-Man,4
+U09,Home Alone,4
+U09,Titanic,4
+U09,Harry Potter,4
+U10,The Wolf of Wall Street,4
+U10,The Godfather,5
+U10,Spider-Man,3
+U10,Home Alone,3
+U10,Titanic,5
+U10,Harry Potter,3

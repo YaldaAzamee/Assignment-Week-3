@@ -1,0 +1,104 @@
+---
+title: "Assignment Week 3-3A Codebase"
+author: "Yalda Azamee"
+date: "12/01/2026"
+format:
+  html:
+    embed-resources: true
+---
+
+## Approach
+
+I will use the movie-rating survey I collected in Week 2 (10 participants, 6 movies, ratings from 1 to 5) to implement a Global Baseline Estimate recommendation system in R. I will save the survey ratings as a CSV file on GitHub, using anonymous IDs (U01–U10), so the code can be run on any computer.
+
+Following the course spreadsheet, I will calculate the overall mean rating, each movie's average rating, and each user's average rating. For every movie a user has not rated, I will estimate the rating as:
+
+**Estimate = mean rating + (movie average − mean rating) + (user average − mean rating)**
+
+For each user, I will recommend the unrated movie with the highest estimated rating.
+
+## Anticipated Challenges
+
+- **Missing ratings:** a blank rating means the participant has not seen the movie. I will exclude missing values when calculating averages, not treat them as zero.
+- **User with no ratings:** U05 did not rate any movie, so a user average cannot be calculated. For U05, I will use only the mean rating and the movie's effect.
+- **Users with no unrated movies:** some participants rated all six movies, so there is nothing to recommend to them.
+- **Estimates outside the scale:** the formula can produce a value above 5, so I will cap estimates at 5.
+
+## Load the Data
+
+The ratings are the same Week 2 survey responses (10 participants, 6 movies), saved as a CSV file on GitHub so the code runs on any computer. A blank rating means the participant had not seen the movie.
+
+```{r load, message=FALSE}
+library(tidyverse)
+
+url <- "https://raw.githubusercontent.com/YaldaAzamee/Data-607/main/movie_ratings.csv"
+ratings <- read_csv(url, show_col_types = FALSE)
+
+ratings |>
+  pivot_wider(names_from = title, values_from = rating) |>
+  knitr::kable(caption = "Ratings by user (NA = not seen)")
+```
+
+## Global Baseline Estimate
+
+The algorithm from the course spreadsheet:
+
+**Estimate = mean movie rating + (movie average − mean) + (user average − mean)**
+
+```{r averages}
+mean_rating <- mean(ratings$rating, na.rm = TRUE)
+
+movie_avg <- ratings |>
+  group_by(title) |>
+  summarise(movie_avg = mean(rating, na.rm = TRUE)) |>
+  mutate(movie_bias = movie_avg - mean_rating)
+
+user_avg <- ratings |>
+  group_by(user_id) |>
+  summarise(n_rated = sum(!is.na(rating)),
+            user_avg = mean(rating, na.rm = TRUE)) |>
+  mutate(user_bias = user_avg - mean_rating)
+
+round(mean_rating, 3)
+knitr::kable(movie_avg, digits = 3, caption = "Movie averages")
+knitr::kable(user_avg, digits = 3, caption = "User averages")
+```
+
+U05 did not rate any movie, so the user average is `NaN`. For U05, I set the user bias to 0, so the estimate uses only the mean and the movie's bias. Because the rating scale is 1 to 5, any estimate above 5 is capped at 5.
+
+```{r estimates}
+estimates <- ratings |>
+  filter(is.na(rating)) |>
+  left_join(movie_avg, by = "title") |>
+  left_join(user_avg, by = "user_id") |>
+  mutate(user_bias = replace_na(user_bias, 0),
+         estimate  = mean_rating + movie_bias + user_bias,
+         estimate  = pmin(estimate, 5))   # ratings cannot be above 5
+
+estimates |>
+  select(user_id, title, estimate) |>
+  knitr::kable(digits = 2, caption = "Estimated ratings for unrated movies")
+```
+
+## Recommendations
+
+For each user, I recommend the unrated movie with the highest estimated rating.
+
+```{r recommend}
+recommendations <- estimates |>
+  group_by(user_id) |>
+  slice_max(estimate, n = 1) |>
+  select(user_id, recommended_movie = title, estimate)
+
+knitr::kable(recommendations, digits = 2, caption = "Recommended movie for each user")
+```
+
+Users U01, U03, U07, U09, and U10 rated all six movies, so there is no unrated movie to recommend to them.
+
+## Conclusion
+
+The overall mean rating is `r round(mean_rating, 2)`. *`r movie_avg$title[which.max(movie_avg$movie_avg)]`* has the highest movie average, so it is recommended to every user who has not seen it. Because the Global Baseline Estimate is non-personalized, it only shifts the estimate up or down by how generous the user is and how well the movie is rated in general.
+
+## AI Use
+
+Anthropic. (2026). Claude Opus 5.5 [Large language model]. https://claude.ai. Accessed December 1, 2026. Used to help understand the assignment and check the R code.
